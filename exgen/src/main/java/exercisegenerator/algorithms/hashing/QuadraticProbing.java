@@ -28,4 +28,9 @@ public class QuadraticProbing implements ProbingFunction {
             .intValue();
     }
 
+    @Override
+    public boolean isQuadratic() {
+        return true;
+    }
+
 }

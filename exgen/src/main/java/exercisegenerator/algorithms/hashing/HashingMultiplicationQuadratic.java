@@ -50,7 +50,7 @@ public class HashingMultiplicationQuadratic implements Hashing {
                     LaTeXUtils.toCoefficient(factor),
                     text
                 ) :
-                    ""
+                    ". Geben Sie au\\ss{}erdem an, f\\\"ur welche Werte an welchen Indizes Kollisionen auftreten"
         );
     }
 

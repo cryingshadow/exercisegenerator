@@ -69,15 +69,16 @@ interface Hashing extends AlgorithmImplementation<HashProblem, HashResult> {
         final int capacity = problem.initialHashTable().length;
         final IntegerList[] hashTable = Hashing.createEmptyArray(capacity);
         Hashing.copyValues(problem.initialHashTable(), hashTable);
-        int numberOfCollisions = 0;
-        int maxNumberOfProbingsForSameValue = 0;
+        final Map<Integer, List<Integer>> collisions = new LinkedHashMap<Integer, List<Integer>>();
         if (problem.optionalProbingFunction().isPresent()) {
             final ProbingFunction probingFunction = problem.optionalProbingFunction().get().probingFunction();
             for (final Integer value : problem.values()) {
                 final int initialPos = problem.hashFunction().hashFunction().apply(value);
+                final List<Integer> currentCollisions = new LinkedList<Integer>();
                 int pos = initialPos;
                 int numberOfProbings = 0;
                 while (!hashTable[pos].isEmpty()) {
+                    currentCollisions.add(pos);
                     final int offset = probingFunction.apply(++numberOfProbings);
                     pos = (initialPos + offset) % capacity;
                     if (numberOfProbings > capacity) {
@@ -89,20 +90,17 @@ interface Hashing extends AlgorithmImplementation<HashProblem, HashResult> {
                         );
                     }
                 }
-                numberOfCollisions += numberOfProbings;
-                maxNumberOfProbingsForSameValue = Math.max(maxNumberOfProbingsForSameValue, numberOfProbings);
+                if (!currentCollisions.isEmpty()) {
+                    collisions.put(value, currentCollisions);
+                }
                 hashTable[pos].add(value);
             }
         } else {
             for (final Integer value : problem.values()) {
-                final Integer hashValue = problem.hashFunction().hashFunction().apply(value);
-                if (!hashTable[hashValue].isEmpty()) {
-                    numberOfCollisions++;
-                }
-                hashTable[hashValue].add(value);
+                hashTable[problem.hashFunction().hashFunction().apply(value)].add(value);
             }
         }
-        return new HashResult(hashTable, new HashStatistics(numberOfCollisions, maxNumberOfProbingsForSameValue));
+        return new HashResult(hashTable, collisions);
     }
 
     static IntegerList[] parseOrGenerateInitialArray(final int numberOfValues, final Parameters<Flag> options)
@@ -437,6 +435,11 @@ interface Hashing extends AlgorithmImplementation<HashProblem, HashResult> {
         return Integer.numberOfLeadingZeros(capacity) + Integer.numberOfTrailingZeros(capacity) == 31;
     }
 
+    private static boolean isQuadratic(final HashProblem problem) {
+        return problem.optionalProbingFunction().isPresent()
+            && problem.optionalProbingFunction().get().probingFunction().isQuadratic();
+    }
+
     private static int parseCapacity(final BufferedReader reader) throws NumberFormatException, IOException {
         return Integer.parseInt(reader.readLine().split(",")[0]);
     }
@@ -661,6 +664,10 @@ interface Hashing extends AlgorithmImplementation<HashProblem, HashResult> {
         LaTeXUtils.printBeginning(LaTeXUtils.CENTER, writer);
         Hashing.printArray(problem.initialHashTable(), contentLength, printOptions.probing, writer);
         LaTeXUtils.printEnd(LaTeXUtils.CENTER, writer);
+        if (Hashing.isQuadratic(problem)) {
+            writer.write("Kollisionen:");
+            Main.newLine(writer);
+        }
         if (printOptions.preprintMode == SolutionSpaceMode.SOLUTION_SPACE) {
             LaTeXUtils.printSolutionSpaceEnd(Optional.of("1ex"), options, writer);
         }
@@ -678,14 +685,25 @@ interface Hashing extends AlgorithmImplementation<HashProblem, HashResult> {
         if (Main.EMBEDDED_EXAM.equals(options.get(Flag.EXECUTION_MODE))) {
             LaTeXUtils.printVerticalProtectedSpace("-3ex", writer);
         }
-        writer.write(String.format("%% hashing statistics: %s", solution.statistics().toString()));
-        Main.newLine(writer);
         LaTeXUtils.printBeginning(LaTeXUtils.CENTER, writer);
         writer.write(printOptions.parameterText);
         Main.newLine(writer);
         Hashing.printArray(solution.result(), contentLength, printOptions.probing, writer);
         LaTeXUtils.printEnd(LaTeXUtils.CENTER, writer);
         Main.newLine(writer);
+        if (Hashing.isQuadratic(problem)) {
+            writer.write("Kollisionen:");
+            Main.newLine(writer);
+            if (!solution.collisions().isEmpty()) {
+                LaTeXUtils.printBeginning(LaTeXUtils.ITEMIZE, writer);
+                for (final Map.Entry<Integer, List<Integer>> entry : solution.collisions().entrySet()) {
+                    for (final Integer index : entry.getValue()) {
+                        LaTeXUtils.printItem(entry.getKey() + ":", String.valueOf(index), writer);
+                    }
+                }
+                LaTeXUtils.printEnd(LaTeXUtils.ITEMIZE, writer);
+            }
+        }
     }
 
     @Override

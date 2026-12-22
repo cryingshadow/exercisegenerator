@@ -40,7 +40,7 @@ public class HashingDivisionQuadratic implements Hashing {
             Map.of("m", new BigFraction(capacity)),
             text -> Main.TEXT_VERSION == TextVersion.ABRAHAM ?
                 String.format(" ($f(n,i) = (n + %s) \\mod %d$)", text, capacity) :
-                    ""
+                    ". Geben Sie au\\ss{}erdem an, f\\\"ur welche Werte an welchen Indizes Kollisionen auftreten"
         );
     }
 

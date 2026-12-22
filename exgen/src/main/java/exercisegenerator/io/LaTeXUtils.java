@@ -236,6 +236,26 @@ public abstract class LaTeXUtils {
         Main.newLine(writer);
     }
 
+    public static void printItem(final String item, final BufferedWriter writer) throws IOException {
+        writer.write(LaTeXUtils.ITEM);
+        writer.write(" ");
+        writer.write(item);
+        Main.newLine(writer);
+    }
+
+    public static void printItem(
+        final String label,
+        final String item,
+        final BufferedWriter writer
+    ) throws IOException {
+        writer.write(LaTeXUtils.ITEM);
+        writer.write("[");
+        writer.write(label);
+        writer.write("] ");
+        writer.write(item);
+        Main.newLine(writer);
+    }
+
     public static void printLaTeXBeginning(final BufferedWriter writer) throws IOException {
         writer.write("\\documentclass{article}");
         Main.newLine(writer);

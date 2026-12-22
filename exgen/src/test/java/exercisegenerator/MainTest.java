@@ -3544,7 +3544,7 @@ public class MainTest {
         final List<String> exText = new LinkedList<String>();
         exText.addAll(
             List.of(
-                "F\\\"ugen Sie die folgenden Werte nacheinander in das darunter stehende Array der L\\\"ange 11 unter Verwendung der \\emphasize{Multiplikationsmethode} ($c = \\frac{7}{10}$) mit \\emphasize{quadratischer Sondierung} ($c_1 = 7$, $c_2 = 3$) ein:",
+                "F\\\"ugen Sie die folgenden Werte nacheinander in das darunter stehende Array der L\\\"ange 11 unter Verwendung der \\emphasize{Multiplikationsmethode} ($c = \\frac{7}{10}$) mit \\emphasize{quadratischer Sondierung} ($c_1 = 7$, $c_2 = 3$) ein. Geben Sie au\\ss{}erdem an, f\\\"ur welche Werte an welchen Indizes Kollisionen auftreten:",
                 "\\begin{center}",
                 "3, 5, 1, 4, 2, 1.",
                 "\\end{center}",
@@ -3570,7 +3570,8 @@ public class MainTest {
         exText.addAll(
             List.of(
                 "\\end{tikzpicture}",
-                "\\end{center}"
+                "\\end{center}",
+                "Kollisionen:"
             )
         );
         exText.addAll(Patterns.SOLUTION_SPACE_END);
@@ -3588,7 +3589,6 @@ public class MainTest {
                     "",
                     "\\vspace*{-3ex}",
                     "",
-                    "% hashing statistics: collisions: 1, max. number of probings for same value: 1",
                     "\\begin{center}",
                     "$m = 11$, $c = \\frac{7}{10}$, $c_1 = 7$, $c_2 = 3$:\\\\[2ex]",
                     "\\begin{tikzpicture}",
@@ -3617,7 +3617,11 @@ public class MainTest {
                     Patterns.indexNode(nodeNumber++, 10),
                     "\\end{tikzpicture}",
                     "\\end{center}",
-                    ""
+                    "",
+                    "Kollisionen:",
+                    "\\begin{itemize}",
+                    "\\item[1:] 7",
+                    "\\end{itemize}"
                 )
             )
         );
@@ -3630,7 +3634,7 @@ public class MainTest {
         final List<String> exText = new LinkedList<String>();
         exText.addAll(
             List.of(
-                "F\\\"ugen Sie die folgenden Werte nacheinander in das darunter stehende Array der L\\\"ange 32 unter Verwendung der \\emphasize{Multiplikationsmethode} ($c = \\frac{3}{25}$) mit \\emphasize{quadratischer Sondierung} ($c_1 = \\frac{1}{2}$, $c_2 = \\frac{1}{2}$) ein:",
+                "F\\\"ugen Sie die folgenden Werte nacheinander in das darunter stehende Array der L\\\"ange 32 unter Verwendung der \\emphasize{Multiplikationsmethode} ($c = \\frac{3}{25}$) mit \\emphasize{quadratischer Sondierung} ($c_1 = \\frac{1}{2}$, $c_2 = \\frac{1}{2}$) ein. Geben Sie au\\ss{}erdem an, f\\\"ur welche Werte an welchen Indizes Kollisionen auftreten:",
                 "\\begin{center}",
                 "13, 55, 11, 14, 2, 17.",
                 "\\end{center}",
@@ -3663,7 +3667,8 @@ public class MainTest {
         exText.addAll(
             List.of(
                 "\\end{tikzpicture}",
-                "\\end{center}"
+                "\\end{center}",
+                "Kollisionen:"
             )
         );
         exText.addAll(Patterns.SOLUTION_SPACE_END);
@@ -3682,7 +3687,6 @@ public class MainTest {
                     "",
                     "\\vspace*{-3ex}",
                     "",
-                    "% hashing statistics: collisions: 0, max. number of probings for same value: 0",
                     "\\begin{center}",
                     "$m = 32$, $c = \\frac{3}{25}$, $c_1 = \\frac{1}{2}$, $c_2 = \\frac{1}{2}$:\\\\[2ex]",
                     "\\begin{tikzpicture}",
@@ -3753,7 +3757,8 @@ public class MainTest {
                     Patterns.indexNode(nodeNumber++, 31),
                     "\\end{tikzpicture}",
                     "\\end{center}",
-                    ""
+                    "",
+                    "Kollisionen:"
                 )
             )
         );
