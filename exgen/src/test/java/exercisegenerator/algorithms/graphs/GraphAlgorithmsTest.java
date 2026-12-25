@@ -157,26 +157,6 @@ public class GraphAlgorithmsTest {
 
     @DataProvider
     public Object[][] bellmanFordData() {
-        final BellmanFordStep<String> lastStep =
-            new BellmanFordStep<String>(
-                Map.of(
-                    "E", 0,
-                    "A", 4,
-                    "B", 2,
-                    "C", 5,
-                    "D", 3,
-                    "F", 4,
-                    "G", 8
-                ),
-                Map.of(
-                    "A", "D",
-                    "B", "E",
-                    "C", "F",
-                    "D", "E",
-                    "F", "E",
-                    "G", "D"
-                )
-            );
         return new Object[][] {
             {
                 new GraphProblem(
@@ -188,26 +168,14 @@ public class GraphAlgorithmsTest {
                     StringVertexComparator.INSTANCE
                 ),
                 List.of(
-                    new BellmanFordStep<String>(Map.of("E", 0), Map.of()),
-                    new BellmanFordStep<String>(
-                        Map.of(
-                            "E", 0,
-                            "B", 2,
-                            "C", 5,
-                            "D", 3,
-                            "F", 4,
-                            "G", 9
-                        ),
-                        Map.of(
-                            "B", "E",
-                            "C", "F",
-                            "D", "E",
-                            "F", "E",
-                            "G", "E"
-                        )
-                    ),
-                    lastStep,
-                    lastStep
+                    new BellmanFordStep<String>(null, "E", 0),
+                    new BellmanFordStep<String>("E", "B", 2),
+                    new BellmanFordStep<String>("E", "D", 3),
+                    new BellmanFordStep<String>("E", "F", 4),
+                    new BellmanFordStep<String>("E", "G", 9),
+                    new BellmanFordStep<String>("F", "C", 5),
+                    new BellmanFordStep<String>("D", "A", 4),
+                    new BellmanFordStep<String>("D", "G", 8)
                 )
             }
         };
