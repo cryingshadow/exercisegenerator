@@ -55,7 +55,8 @@ public enum Algorithm {
         "Bellman-Ford-Algorithmus",
         new String[] {
             "The algorithm of Bellman and Ford to find the shortest paths from a single source to all other vertices.",
-            "The flag -l specifies how many vertices will be added to the graph for generated instances."
+            "The flag -l specifies how many vertices will be added to the graph for generated instances.",
+            "Specify -v true if you want an example shortest path as part of the exercise."
         },
         BellmanFordAlgorithm.INSTANCE
     ),
@@ -148,7 +149,8 @@ public enum Algorithm {
         "Dijkstra-Algorithmus",
         new String[] {
             "Dijkstra's algorithm to find the shortest paths from a single source to all other vertices.",
-            "The flag -l specifies how many vertices will be added to the graph for generated instances."
+            "The flag -l specifies how many vertices will be added to the graph for generated instances.",
+            "Specify -v true if you want an example shortest path as part of the exercise."
         },
         DijkstraAlgorithm.INSTANCE
     ),

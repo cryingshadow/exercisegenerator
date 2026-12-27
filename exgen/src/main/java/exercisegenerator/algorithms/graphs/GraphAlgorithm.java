@@ -2,6 +2,7 @@ package exercisegenerator.algorithms.graphs;
 
 import java.io.*;
 import java.util.*;
+import java.util.function.*;
 import java.util.stream.*;
 
 import clit.*;
@@ -43,6 +44,33 @@ public interface GraphAlgorithm<S> extends AlgorithmImplementation<GraphProblem,
         LaTeXUtils.printAdjustboxEnd(writer);
         Main.newLine(writer);
         writer.write(task);
+        Main.newLine(writer);
+    }
+
+    static void printShortestPathSolution(
+        final String start,
+        final String end,
+        final Function<String, String> predecessors,
+        final BufferedWriter writer
+    ) throws IOException {
+        String current = end;
+        final List<String> path = new LinkedList<String>();
+        path.addFirst(current);
+        while (current != null && !current.equals(start)) {
+            current = predecessors.apply(current);
+            path.addFirst(current);
+        }
+        if (current != null) {
+            writer.write("Der kürzeste Pfad von ");
+            writer.write(start);
+            writer.write(" nach ");
+            writer.write(path.getLast());
+            writer.write(" ist ");
+            writer.write(path.stream().collect(Collectors.joining(" $\\to$ ")));
+            writer.write(".");
+        } else {
+            writer.write("Der gew\\\"unschte Zielknoten ist vom Startknoten aus nicht erreichbar.");
+        }
         Main.newLine(writer);
     }
 
@@ -267,10 +295,13 @@ public interface GraphAlgorithm<S> extends AlgorithmImplementation<GraphProblem,
                 numOfVertices,
                 !GraphAlgorithm.isUndirectedGraphAlgorithm(algorithmName)
             );
-        return new GraphProblem(
-            graphWithLayout,
-            GraphAlgorithm.generateStartVertex(graphWithLayout.graph())
-        );
+        final Vertex<String> start = GraphAlgorithm.generateStartVertex(graphWithLayout.graph());
+        if (options.hasKeySetToValue(Flag.VARIANT, "true")) {
+            final List<Vertex<String>> vertices = new ArrayList<Vertex<String>>(graphWithLayout.graph().getVertices());
+            vertices.remove(start);
+            options.put(Flag.VARIANT, vertices.get(Main.RANDOM.nextInt(vertices.size())).label().get());
+        }
+        return new GraphProblem(graphWithLayout, start);
     }
 
     default GraphWithLayout<String, Integer, Integer> getGraphWithLayoutForProblemInstance(

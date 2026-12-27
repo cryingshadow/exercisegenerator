@@ -72,6 +72,28 @@ public class DijkstraAlgorithm implements GraphAlgorithm<DijkstraTables> {
         }
     }
 
+    private static String getPredecessor(final String node, final String[][] table) {
+        final String nodeText = String.format("\\textbf{%s}", node);
+        for (int row = 1; row < table[0].length; row++) {
+            if (nodeText.equals(table[0][row])) {
+                String value = null;
+                for (int col = table.length - 1; col > 0; col--) {
+                    if (value == null || "\\textbf{--}".equals(value)) {
+                        value = table[col][row];
+                    } else if ("$\\infty$".equals(value)) {
+                        return null;
+                    } else if (!value.equals(table[col][row])) {
+                        final String result = table[col + 1][0];
+                        return result.substring(result.indexOf('{') + 1, result.lastIndexOf('}'));
+                    }
+                }
+                final String result = table[1][0];
+                return result.substring(result.indexOf('{') + 1, result.lastIndexOf('}'));
+            }
+        }
+        return null;
+    }
+
     private static <V extends Comparable<V>> void improveDistancesForVertex(
         final Vertex<V> currentVertex,
         final int currentVertexId,
@@ -189,9 +211,11 @@ public class DijkstraAlgorithm implements GraphAlgorithm<DijkstraTables> {
 
     @Override
     public String[] generateTestParameters() {
-        final String[] result = new String[2];
+        final String[] result = new String[4];
         result[0] = "-l";
         result[1] = "5";
+        result[2] = "-v";
+        result[3] = "true";
         return result; //TODO
     }
 
@@ -245,6 +269,17 @@ public class DijkstraAlgorithm implements GraphAlgorithm<DijkstraTables> {
         writer.write("Die grau unterlegten Zellen markieren, an welcher Stelle f\\\"ur welchen Knoten die minimale");
         writer.write(" Distanz sicher berechnet worden ist.");
         Main.newLine(writer);
+        if (options.containsKey(Flag.VARIANT)) {
+            LaTeXUtils.printVerticalProtectedSpace(writer);
+            final String start = problem.startNode().get().label().get();
+            final String end = options.get(Flag.VARIANT);
+            GraphAlgorithm.printShortestPathSolution(
+                start,
+                end,
+                node -> DijkstraAlgorithm.getPredecessor(node, solution.solTable),
+                writer
+            );
+        }
     }
 
     @Override
@@ -267,7 +302,17 @@ public class DijkstraAlgorithm implements GraphAlgorithm<DijkstraTables> {
             default:
                 writer.write("F\\\"ullen Sie dazu die nachfolgende Tabelle aus, indem Sie in jeder Iteration ");
                 writer.write("der \\\"au\\ss{}eren Schleife den aktuell betrachteten Knoten sowie die am ");
-                writer.write("Ende der jeweiligen Iteration berechneten Distanzen angeben:\\\\[2ex]");
+                writer.write("Ende der jeweiligen Iteration berechneten Distanzen angeben");
+                if (options.containsKey(Flag.VARIANT)) {
+                    writer.write(". Geben Sie au\\ss{}erdem den k\\\"urzesten Pfad von ");
+                    writer.write(problem.startNode().get().label().get());
+                    writer.write(" nach ");
+                    writer.write(options.get(Flag.VARIANT));
+                    writer.write(" an oder begr\\\"unden Sie, warum kein solcher Pfad existiert.");
+                } else {
+                    writer.write(":");
+                }
+                writer.write("\\\\[2ex]");
             }
             break;
         case NEVER:

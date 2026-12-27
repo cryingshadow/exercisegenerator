@@ -1339,7 +1339,9 @@ public class MainTest {
                     "Betrachten Sie den folgenden Graphen:\\\\[1.5ex]",
                     "\\begin{adjustbox}{max width=\\linewidth,center}",
                     "\\begin{tikzpicture}",
-                    "[scale=2.4, node/.style={circle,draw=black,thin,inner sep=5pt}, endnode/.style={circle,draw=black,thin,inner sep=5pt}, >=stealth, p/.style={->, thin, shorten <=2pt, shorten >=2pt}]",
+                    "[scale=2.4, node/.style={circle,draw=black,thin,inner sep=5pt}, "
+                    + "endnode/.style={circle,draw=black,thin,inner sep=5pt}, >=stealth, p/.style={->, thin, "
+                    + "shorten <=2pt, shorten >=2pt}]",
                     "\\node[node] (n1) at (0,1) {A};",
                     "\\node[node] (n2) at (1,1) {B};",
                     "\\node[node] (n3) at (0,0) {C};",
@@ -1355,10 +1357,12 @@ public class MainTest {
                     "",
                     "\\vspace*{1ex}",
                     "",
-                    "F\\\"uhren Sie den \\emphasize{Dijkstra}-Algorithmus auf diesem Graphen mit dem \\emphasize{Startknoten A} aus.",
+                    "F\\\"uhren Sie den \\emphasize{Dijkstra}-Algorithmus auf diesem Graphen mit dem "
+                    + "\\emphasize{Startknoten A} aus.",
                     "F\\\"ullen Sie dazu die nachfolgende Tabelle aus, indem Sie in jeder Iteration der "
                     + "\\\"au\\ss{}eren Schleife den aktuell betrachteten Knoten sowie die am Ende der jeweiligen "
-                    + "Iteration berechneten Distanzen angeben:\\\\[2ex]",
+                    + "Iteration berechneten Distanzen angeben. Geben Sie au\\ss{}erdem den k\\\"urzesten Pfad von A "
+                    + "nach B an oder begr\\\"unden Sie, warum kein solcher Pfad existiert.\\\\[2ex]",
                     "\\ifprintanswers",
                     "",
                     "\\vspace*{-3ex}",
@@ -1396,7 +1400,12 @@ public class MainTest {
                     "",
                     "\\vspace*{1ex}",
                     "",
-                    "Die grau unterlegten Zellen markieren, an welcher Stelle f\\\"ur welchen Knoten die minimale Distanz sicher berechnet worden ist."
+                    "Die grau unterlegten Zellen markieren, an welcher Stelle f\\\"ur welchen Knoten die minimale "
+                    + "Distanz sicher berechnet worden ist.",
+                    "",
+                    "\\vspace*{1ex}",
+                    "",
+                    "Der kürzeste Pfad von A nach B ist A $\\to$ C $\\to$ D $\\to$ B."
                 )
             );
         this.harness(
@@ -1405,7 +1414,8 @@ public class MainTest {
                 "-x", Main.EMBEDDED_EXAM,
                 "-p", "solutionSpace",
                 "-i", " A , |2, B \n5| , | , |3\n C ,4| , D",
-                "-o", "A"
+                "-o", "A",
+                "-v", "B"
             },
             test
         );
@@ -1418,7 +1428,8 @@ public class MainTest {
                 "-i", "!A\n"
                     + " A , |2, B \n"
                     + "5| , | , |3\n"
-                    + " C ,4| , D "
+                    + " C ,4| , D ",
+                "-v", "B"
             },
             test
         );

@@ -1,6 +1,6 @@
 package exercisegenerator.structures.graphs;
 
-public record BellmanFordStep<V>(V predecessor, V node, int distance) {
+public record BellmanFordStep<V>(V predecessor, V node, int distance, int iteration) {
 
     @Override
     public String toString() {

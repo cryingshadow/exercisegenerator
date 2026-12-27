@@ -168,14 +168,14 @@ public class GraphAlgorithmsTest {
                     StringVertexComparator.INSTANCE
                 ),
                 List.of(
-                    new BellmanFordStep<String>(null, "E", 0),
-                    new BellmanFordStep<String>("E", "B", 2),
-                    new BellmanFordStep<String>("E", "D", 3),
-                    new BellmanFordStep<String>("E", "F", 4),
-                    new BellmanFordStep<String>("E", "G", 9),
-                    new BellmanFordStep<String>("F", "C", 5),
-                    new BellmanFordStep<String>("D", "A", 4),
-                    new BellmanFordStep<String>("D", "G", 8)
+                    new BellmanFordStep<String>(null, "E", 0, 0),
+                    new BellmanFordStep<String>("E", "B", 2, 1),
+                    new BellmanFordStep<String>("E", "D", 3, 1),
+                    new BellmanFordStep<String>("E", "F", 4, 1),
+                    new BellmanFordStep<String>("E", "G", 9, 1),
+                    new BellmanFordStep<String>("F", "C", 5, 1),
+                    new BellmanFordStep<String>("D", "A", 4, 2),
+                    new BellmanFordStep<String>("D", "G", 8, 2)
                 )
             }
         };

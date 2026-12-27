@@ -2,7 +2,6 @@ package exercisegenerator.algorithms.graphs;
 
 import java.io.*;
 import java.util.*;
-import java.util.stream.*;
 
 import clit.*;
 import exercisegenerator.*;
@@ -24,7 +23,7 @@ public class BellmanFordAlgorithm implements GraphAlgorithm<List<BellmanFordStep
         final Map<String, Integer> distances = new LinkedHashMap<String, Integer>();
         final String start = problem.startNode().get().label().get();
         distances.put(start, 0);
-        result.add(new BellmanFordStep<String>(null, start, 0));
+        result.add(new BellmanFordStep<String>(null, start, 0, 0));
         boolean changed = true;
         for (int i = 0; i < numberOfVertices - 1 && changed; i++) {
             changed = false;
@@ -38,7 +37,7 @@ public class BellmanFordAlgorithm implements GraphAlgorithm<List<BellmanFordStep
                     final String toLabel = edge.to().label().get();
                     if (!distances.containsKey(toLabel) || newDistance < distances.get(toLabel)) {
                         distances.put(toLabel, newDistance);
-                        result.add(new BellmanFordStep<String>(fromLabel, toLabel, newDistance));
+                        result.add(new BellmanFordStep<String>(fromLabel, toLabel, newDistance, i + 1));
                         changed = true;
                     }
                 }
@@ -54,9 +53,11 @@ public class BellmanFordAlgorithm implements GraphAlgorithm<List<BellmanFordStep
 
     @Override
     public String[] generateTestParameters() {
-        final String[] result = new String[2];
+        final String[] result = new String[4];
         result[0] = "-l";
         result[1] = "5";
+        result[2] = "-v";
+        result[3] = "true";
         return result; //TODO
     }
 
@@ -127,31 +128,15 @@ public class BellmanFordAlgorithm implements GraphAlgorithm<List<BellmanFordStep
         }
         if (options.containsKey(Flag.VARIANT)) {
             LaTeXUtils.printVerticalProtectedSpace(writer);
-            if (solution.getLast().equals(solution.get(solution.size() - 2))) {
+            if (solution.getLast().iteration() < problem.graphWithLayout().graph().getVertices().size() - 1) {
                 final String start = problem.startNode().get().label().get();
-                String current = options.get(Flag.VARIANT);
-                if (predecessors.containsKey(current)) {
-                    final List<String> path = new LinkedList<String>();
-                    while (!current.equals(start)) {
-                        path.add(current);
-                        current = predecessors.get(current);
-                    }
-                    path.add(start);
-                    writer.write("Der kürzeste Pfad von ");
-                    writer.write(start);
-                    writer.write(" nach ");
-                    writer.write(path.getFirst());
-                    writer.write(" ist ");
-                    writer.write(path.reversed().stream().collect(Collectors.joining(" $\\to$ ")));
-                    writer.write(".");
-                } else {
-                    writer.write("Der gew\\\"unschte Zielknoten ist vom Startknoten aus nicht erreichbar.");
-                }
+                final String end = options.get(Flag.VARIANT);
+                GraphAlgorithm.printShortestPathSolution(start, end, node -> predecessors.get(node), writer);
             } else {
                 writer.write("In diesem Graphen gibt es einen Zyklus mit negativem Gewicht, sodass die Frage nach ");
                 writer.write("k\\\"urzesten Pfaden f\\\"ur diesen Graphen nicht anwendbar ist.");
+                Main.newLine(writer);
             }
-            Main.newLine(writer);
         }
     }
 
